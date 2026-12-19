@@ -1,3 +1,4 @@
+
 #ifndef CONTACT_H
 #define CONTACT_H
 
@@ -14,12 +15,20 @@ typedef struct {
     int contactCount;
 } AddressBook;
 
+// Original functions
 void createContact(AddressBook *addressBook);
 void searchContact(AddressBook *addressBook);
 void editContact(AddressBook *addressBook);
 void deleteContact(AddressBook *addressBook);
 void listContacts(AddressBook *addressBook);
 void initialize(AddressBook *addressBook);
-void saveContactsToFile(AddressBook *AddressBook);
+void saveContactsToFile(AddressBook *addressBook);
+
+// Validation functions
+int validatePhone(AddressBook *addressBook, char phone[], int index);
+int validateEmail(AddressBook *addressBook, char email[], int index);
+
+// Common search function
+int findContact(AddressBook *addressBook, int choice, char search[], int matched[]);
 
 #endif
